@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Manual de Configuración de Redes — TI</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0a1628; --navy2:#0f2044; --blue:#1a56db; --cyan:#06b6d4;
+  --accent:#38bdf8; --gold:#f59e0b; --green:#4ade80; --red:#f87171;
+  --text:#e2e8f0; --muted:#94a3b8;
+  --card:rgba(255,255,255,.04); --border:rgba(255,255,255,.08);
+  --r:10px; --sw:272px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--navy);color:var(--text);display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+#sb{width:var(--sw);min-height:100vh;background:var(--navy2);border-right:1px solid var(--border);
+    position:fixed;top:0;left:0;display:flex;flex-direction:column;z-index:100;transition:transform .3s}
+.sb-head{padding:22px 18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.sb-ico{width:36px;height:36px;flex-shrink:0;background:linear-gradient(135deg,var(--blue),var(--cyan));
+        border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.sb-t{font-size:12.5px;font-weight:700;color:var(--text);line-height:1.3}
+.sb-s{font-size:10.5px;color:var(--muted);margin-top:2px}
+nav{flex:1;overflow-y:auto;padding:8px 0}
+nav::-webkit-scrollbar{width:3px}
+nav::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.ng{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);padding:10px 18px 3px}
+nav a{display:flex;align-items:center;gap:8px;padding:6px 18px;font-size:12px;color:var(--muted);
+      text-decoration:none;border-left:3px solid transparent;transition:all .15s}
+nav a .ni{font-size:13px;flex-shrink:0}
+nav a:hover{color:var(--text);background:var(--card)}
+nav a.on{color:var(--accent);border-left-color:var(--accent);background:rgba(56,189,248,.07);font-weight:600}
+
+/* ── MAIN ── */
+main{margin-left:var(--sw);flex:1}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(10,22,40,.92);backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--border);height:48px;padding:0 40px;
+        display:flex;align-items:center;justify-content:space-between}
+.tb-l{font-size:12px;color:var(--muted)}.tb-l span{color:var(--accent);font-weight:600}
+.badge{font-size:11px;font-weight:600;background:rgba(6,182,212,.1);color:var(--cyan);
+       border:1px solid rgba(6,182,212,.25);padding:3px 11px;border-radius:20px}
+.content{padding:38px 46px 90px;max-width:880px}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#0a1628,#0c2150 55%,#051830);border:1px solid var(--border);
+      border-radius:16px;padding:46px 42px;position:relative;overflow:hidden;margin-bottom:46px}
+.hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 80% 20%,rgba(26,86,219,.3),transparent 60%),
+             radial-gradient(ellipse at 10% 80%,rgba(6,182,212,.18),transparent 55%);pointer-events:none}
+.htag{display:inline-flex;align-items:center;gap:6px;background:rgba(26,86,219,.28);
+      border:1px solid rgba(26,86,219,.5);color:var(--accent);padding:4px 12px;border-radius:20px;
+      font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:16px}
+.hero h1{font-size:clamp(22px,3vw,34px);font-weight:700;color:#fff;line-height:1.2;margin-bottom:12px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--accent));
+            -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:13.5px;color:var(--muted);max-width:520px;line-height:1.75;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);
+      border:1px solid var(--border);padding:6px 12px;border-radius:7px;font-size:12px;color:var(--muted)}
+
+.sec{margin-bottom:50px;scroll-margin-top:68px}
+.sh{display:flex;align-items:center;gap:11px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.sn{width:30px;height:30px;flex-shrink:0;background:linear-gradient(135deg,var(--blue),var(--cyan));
+    border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.sn.teal{background:linear-gradient(135deg,#0d9488,#06b6d4)}
+.st{font-size:18px;font-weight:700;color:#fff}
+.sub-sh{display:flex;align-items:center;gap:8px;margin:22px 0 12px}
+.sub-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;flex-shrink:0}
+.sub-title{font-size:14px;font-weight:700;color:var(--text)}
+
+p{font-size:13.5px;line-height:1.8;color:var(--muted);margin-bottom:11px}
+p:last-child{margin-bottom:0}
+p strong{color:var(--text)}
+
+.concept{background:linear-gradient(135deg,rgba(26,86,219,.1),rgba(6,182,212,.06));
+         border:1px solid rgba(26,86,219,.25);border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
+.concept-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+               color:var(--cyan);margin-bottom:8px}
+.concept p{font-size:13px;color:var(--muted);margin:0;line-height:1.75}
+
+.ib{border-radius:var(--r);padding:14px 17px;margin-bottom:14px}
+.ib.gold{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.2)}
+.ib.cyan{background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.2)}
+.ib.blue{background:rgba(26,86,219,.09);border:1px solid rgba(26,86,219,.3)}
+.ib.red{background:rgba(248,113,113,.07);border:1px solid rgba(248,113,113,.2)}
+.ib-t{font-size:11.5px;font-weight:700;margin-bottom:8px}
+.ib.gold .ib-t{color:var(--gold)}.ib.cyan .ib-t{color:var(--cyan)}
+.ib.blue .ib-t{color:var(--accent)}.ib.red .ib-t{color:var(--red)}
+.ib ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.ib li{font-size:12.5px;color:var(--muted);padding-left:14px;position:relative;line-height:1.6}
+.ib.gold li::before{content:'›';position:absolute;left:0;color:var(--gold);font-weight:700}
+.ib.cyan li::before{content:'›';position:absolute;left:0;color:var(--cyan);font-weight:700}
+.ib.blue li::before{content:'›';position:absolute;left:0;color:var(--accent);font-weight:700}
+.ib.red  li::before{content:'›';position:absolute;left:0;color:var(--red);font-weight:700}
+
+.steps{display:flex;flex-direction:column}
+.step{display:flex}
+.sl{display:flex;flex-direction:column;align-items:center;width:38px;flex-shrink:0}
+.sd{width:26px;height:26px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.sd.teal{background:linear-gradient(135deg,#0d9488,#06b6d4)}
+.sline{flex:1;width:2px;background:var(--border);margin:3px 0}
+.step:last-child .sline{display:none}
+.sb2{padding:0 0 22px 11px}
+.s-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px}
+.s-desc{font-size:12.5px;color:var(--muted);line-height:1.7;margin:0}
+
+.cb{background:#050f1f;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:14px}
+.cb-h{display:flex;align-items:center;justify-content:space-between;
+      background:rgba(255,255,255,.03);padding:8px 14px;border-bottom:1px solid var(--border)}
+.cb-t{font-size:11.5px;font-weight:600;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.cb-cp{background:none;border:1px solid var(--border);color:var(--muted);font-size:11px;
+       padding:2px 9px;border-radius:5px;cursor:pointer;font-family:'Sora',sans-serif;transition:all .15s}
+.cb-cp:hover{border-color:var(--accent);color:var(--accent)}
+pre{padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:12px;
+    line-height:1.75;color:#a5d8ff;overflow-x:auto;white-space:pre}
+pre .cm{color:#3a4f62;font-style:italic}
+pre .kw{color:var(--gold)}
+pre .vl{color:#69db7c}
+pre .cd{color:#74c0fc}
+
+.tw{overflow-x:auto;border-radius:var(--r);margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{background:rgba(26,86,219,.2);color:var(--accent);font-weight:700;padding:9px 14px;text-align:left;
+   font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid rgba(26,86,219,.3)}
+td{padding:8px 14px;border-bottom:1px solid var(--border);color:var(--muted)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--card)}
+code{font-family:'JetBrains Mono',monospace;background:rgba(56,189,248,.1);color:var(--accent);
+     padding:2px 5px;border-radius:4px;font-size:11px}
+
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:11px;margin-bottom:16px}
+.cc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:15px 16px;
+    transition:border-color .2s,transform .2s}
+.cc:hover{border-color:rgba(56,189,248,.35);transform:translateY(-2px)}
+.cc-h{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.cc-ico{width:27px;height:27px;background:rgba(56,189,248,.1);border-radius:6px;
+        display:flex;align-items:center;justify-content:center;font-size:13px}
+.cc-name{font-size:12.5px;font-weight:700;color:var(--accent)}
+.cc p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+
+.nd{background:#050f1f;border:1px solid var(--border);border-radius:12px;
+    padding:26px 18px 20px;text-align:center;margin-bottom:16px}
+.nd-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
+        margin-bottom:22px;font-family:'JetBrains Mono',monospace}
+.dl{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:5px}
+.dn{display:inline-flex;flex-direction:column;align-items:center;gap:3px;background:var(--card);
+    border:1px solid var(--border);border-radius:8px;padding:8px 13px;min-width:90px;
+    font-size:10.5px;font-weight:600;color:var(--text);transition:all .2s}
+.dn:hover{border-color:var(--cyan)}
+.dn .di{font-size:18px}
+.dn.net{border-color:rgba(26,86,219,.5);background:rgba(26,86,219,.1);color:var(--accent)}
+.dn.rt{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.07);color:var(--gold)}
+.dn.sw{border-color:rgba(6,182,212,.4);background:rgba(6,182,212,.07);color:var(--cyan)}
+.dn.ap{border-color:rgba(74,222,128,.35);background:rgba(74,222,128,.06);color:var(--green)}
+.dlv{width:2px;height:22px;background:linear-gradient(to bottom,var(--blue),var(--cyan));margin:0 auto}
+
+.goals{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px;margin-top:14px}
+.gc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;
+    display:flex;flex-direction:column;gap:7px}
+.gc-ico{font-size:20px}.gc-t{font-size:13px;font-weight:700;color:var(--text)}
+.gc-d{font-size:12px;color:var(--muted);line-height:1.6}
+
+#tsb{display:none;position:fixed;top:10px;left:12px;z-index:200;background:var(--navy2);
+     border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:8px;
+     font-size:17px;cursor:pointer}
+@media(max-width:768px){
+  #tsb{display:block}
+  #sb{transform:translateX(-100%)}
+  #sb.open{transform:translateX(0)}
+  main{margin-left:0}
+  .content{padding:62px 16px 60px}
+  .topbar{padding:0 12px 0 50px}
+  .cg{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<button id="tsb" onclick="document.getElementById('sb').classList.toggle('open')">☰</button>
+
+<aside id="sb">
+  <div class="sb-head">
+    <div class="sb-ico">🌐</div>
+    <div><div class="sb-t">Manual de Redes</div><div class="sb-s">Área de TI · Configuración LAN</div></div>
+  </div>
+  <nav>
+    <div class="ng">Introducción</div>
+    <a href="#intro"   class="nl on"><span class="ni">📋</span>Propuesta del manual</a>
+
+    <div class="ng">1 · Routers</div>
+    <a href="#r-concepto"  class="nl"><span class="ni">📖</span>Concepto</a>
+    <a href="#r-pasos"     class="nl"><span class="ni">⚙️</span>Paso a paso</a>
+
+    <div class="ng">2 · Switches y VLANs</div>
+    <a href="#sw-concepto" class="nl"><span class="ni">📖</span>Concepto</a>
+    <a href="#sw-pasos"    class="nl"><span class="ni">⚙️</span>Paso a paso</a>
+
+    <div class="ng">3 · Direcciones IP</div>
+    <a href="#ip-concepto" class="nl"><span class="ni">📖</span>Concepto</a>
+    <a href="#ip-pasos"    class="nl"><span class="ni">⚙️</span>Paso a paso</a>
+
+    <div class="ng">4 · Red Inalámbrica</div>
+    <a href="#wifi-concepto" class="nl"><span class="ni">📖</span>Concepto</a>
+    <a href="#wifi-pasos"    class="nl"><span class="ni">⚙️</span>Paso a paso</a>
+
+    <div class="ng">5 · Seguridad</div>
+    <a href="#seg-concepto"  class="nl"><span class="ni">📖</span>Concepto</a>
+    <a href="#seg-pasos"     class="nl"><span class="ni">⚙️</span>Paso a paso</a>
+
+    <div class="ng">6 · Packet Tracer</div>
+    <a href="#pt-intro"  class="nl"><span class="ni">🖥️</span>¿Qué vas a construir?</a>
+    <a href="#pt-p1"     class="nl"><span class="ni">1️⃣</span>Agregar dispositivos</a>
+    <a href="#pt-p2"     class="nl"><span class="ni">2️⃣</span>Conectar cables</a>
+    <a href="#pt-p3"     class="nl"><span class="ni">3️⃣</span>Configurar Router</a>
+    <a href="#pt-p4"     class="nl"><span class="ni">4️⃣</span>Configurar Switch</a>
+    <a href="#pt-p5"     class="nl"><span class="ni">5️⃣</span>Configurar DHCP</a>
+    <a href="#pt-p6"     class="nl"><span class="ni">6️⃣</span>Configurar Wi-Fi</a>
+    <a href="#pt-p7"     class="nl"><span class="ni">7️⃣</span>Verificar y probar</a>
+
+    <div class="ng">Beneficios</div>
+    <a href="#beneficios" class="nl"><span class="ni">✅</span>Objetivos logrados</a>
+  </nav>
+</aside>
+<main>
+  <div class="topbar">
+    <div class="tb-l">Manual de Redes &rsaquo; <span>Configuración LAN</span></div>
+    <span class="badge">📡 Área de TI</span>
+  </div>
+  <div class="content">
+  <section class="sec" id="intro">
+    <div class="hero">
+      <div class="htag">📋 Propuesta del Proyecto</div>
+      <h1>Manual de Configuración de<br><em>Redes para el Área de TI</em></h1>
+      <p>Guía que estandariza los procesos de configuración de redes en el departamento de Tecnologías de la Información. Cada módulo incluye el <strong>concepto teórico</strong> y el <strong>paso a paso de configuración</strong>.</p>
+      <div class="chips">
+        <div class="chip">🔀 Routers</div>
+        <div class="chip">🔌 Switches y VLANs</div>
+        <div class="chip">🔢 Direcciones IP</div>
+        <div class="chip">📡 Red inalámbrica</div>
+        <div class="chip">🔒 Seguridad básica</div>
+        <div class="chip">🖥️ Cisco Packet Tracer</div>
+      </div>
+    </div>
+
+    <div class="nd">
+      <div class="nd-lbl">Topología de red que vamos a configurar</div>
+      <div class="dl"><div class="dn net"><div class="di">🌐</div>Internet / ISP</div></div>
+      <div class="dlv"></div>
+      <div class="dl"><div class="dn rt"><div class="di">🔀</div>Router<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">192.168.x.1</span></div></div>
+      <div class="dlv"></div>
+      <div class="dl"><div class="dn sw"><div class="di">🔌</div>Switch Core<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">VLAN Trunk</span></div></div>
+      <div style="display:flex;justify-content:center;gap:40px"><div class="dlv"></div><div class="dlv"></div><div class="dlv"></div><div class="dlv"></div></div>
+      <div class="dl" style="gap:12px">
+        <div class="dn sw" style="min-width:96px"><div class="di">🏢</div>VLAN 10<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">Admin</span></div>
+        <div class="dn"    style="min-width:96px"><div class="di">💼</div>VLAN 20<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">Usuarios</span></div>
+        <div class="dn"    style="min-width:96px"><div class="di">🖨️</div>VLAN 30<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">Impresoras</span></div>
+        <div class="dn ap" style="min-width:96px"><div class="di">📡</div>Wi-Fi AP<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">VLAN 20</span></div>
+      </div>
+      <div style="margin-top:14px;font-size:9.5px;color:#3a4f62;font-family:'JetBrains Mono',monospace">Firewall · VLANs · DHCP · WPA2 · SSH</div>
+    </div>
+  </section>
+
+  <section class="sec" id="r-concepto">
+    <div class="sh"><div class="sn">1A</div><h2 class="st">Routers — Concepto</h2></div>
+
+    <div class="concept">
+      <div class="concept-title">¿Qué es un router?</div>
+      <p>Un <strong>router</strong> es el dispositivo que interconecta redes distintas y decide la mejor ruta para enviar cada paquete de datos hacia su destino. En una empresa, es la puerta de entrada y salida hacia Internet, y el encargado de comunicar segmentos internos entre sí.</p>
+    </div>
+
+    <div class="cg">
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🔀</div><div class="cc-name">Enrutamiento</div></div><p>Proceso de seleccionar la ruta óptima para que un paquete llegue de una red origen a una red destino. El router mantiene una tabla de rutas para tomar esa decisión.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🏠</div><div class="cc-name">Interfaz LAN</div></div><p>El puerto del router que da hacia la red interna (switch, dispositivos). Se le asigna la IP que los dispositivos usan como <strong>gateway predeterminado</strong>.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🌐</div><div class="cc-name">Interfaz WAN</div></div><p>El puerto que se conecta al modem del ISP. Recibe la IP pública (generalmente por DHCP desde el ISP) y se marca como <code>ip nat outside</code>.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🔄</div><div class="cc-name">NAT</div></div><p><em>Network Address Translation.</em> Permite que todos los dispositivos de la red interna (con IPs privadas) compartan una sola IP pública para salir a Internet.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🏷️</div><div class="cc-name">Hostname</div></div><p>Nombre identificador del dispositivo. Aparece en el prompt de la CLI (<code>Router-Empresa#</code>) y es esencial para gestionar múltiples dispositivos en una red.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🔑</div><div class="cc-name">Enable Secret</div></div><p>Contraseña cifrada con MD5 que protege el acceso al modo privilegiado (<code>#</code>). Es más segura que <code>enable password</code>, que almacena la clave en texto plano.</p></div>
+    </div>
+
+    <div class="ib blue">
+      <div class="ib-t">📌 Modos de la CLI de Cisco IOS</div>
+      <ul>
+        <li><code>Router&gt;</code> — Modo usuario: solo comandos de consulta básica (<code>ping</code>, <code>show</code>).</li>
+        <li><code>Router#</code> — Modo privilegiado: acceso completo de lectura. Se entra con <code>enable</code>.</li>
+        <li><code>Router(config)#</code> — Modo configuración global: se modifica el dispositivo. Se entra con <code>configure terminal</code>.</li>
+        <li><code>Router(config-if)#</code> — Modo interfaz: configura un puerto específico. Se entra con <code>interface GigX</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="r-pasos">
+    <div class="sh"><div class="sn">1B</div><h2 class="st">Routers — Paso a paso</h2></div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 1 · Conectarse al router</div></div>
+    <div class="steps">
+      <div class="step"><div class="sl"><div class="sd">1</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Conectar el cable de consola</div><p class="s-desc">Conectá el cable de consola (RJ-45 en el puerto <strong>CONSOLE</strong> del router, USB en tu PC). Si es un router moderno, puede ser USB-C directo.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd">2</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Abrir PuTTY o Tera Term</div><p class="s-desc">Seleccioná la conexión tipo <strong>Serial</strong>. Configurá: velocidad <code>9600</code>, bits de datos <code>8</code>, paridad <code>None</code>, bits de parada <code>1</code>. Hacé clic en <strong>Open</strong>.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd">3</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Presionar Enter en la terminal</div><p class="s-desc">Deberías ver el prompt <code>Router&gt;</code>. Si pregunta contraseña y no la tenés configurada, presioná Enter. Si el router tiene configuración previa, puede pedir una clave.</p></div></div>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 2 · Configurar hostname y contraseñas</div></div>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">hostname · contraseñas · cifrado</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cd">enable</span>                              <span class="cm">! Entrar al modo privilegiado</span>
+<span class="cd">configure terminal</span>                  <span class="cm">! Entrar al modo configuración global</span>
+
+<span class="cd">hostname</span> <span class="vl">Router-Empresa</span>              <span class="cm">! Nombre del dispositivo</span>
+<span class="cd">no ip domain-lookup</span>                 <span class="cm">! Evitar que interprete errores como hostnames</span>
+
+<span class="cm">! Contraseña del modo privilegiado (cifrada MD5)</span>
+<span class="cd">enable secret</span> <span class="vl">Clave$Segura2024</span>
+
+<span class="cm">! Contraseña de acceso por consola física</span>
+<span class="cd">line console 0</span>
+  <span class="cd">password</span> <span class="vl">ConsolaPass</span>
+  <span class="cd">login</span>
+  <span class="cd">exec-timeout</span> <span class="vl">5 0</span>                   <span class="cm">! Cerrar sesión tras 5 min inactivo</span>
+
+<span class="cm">! Acceso remoto: solo SSH (Telnet desactivado)</span>
+<span class="cd">line vty 0 4</span>
+  <span class="cd">login local</span>
+  <span class="cd">transport input ssh</span>
+
+<span class="cd">service password-encryption</span>         <span class="cm">! Cifrar todas las contraseñas en texto plano</span>
+<span class="cd">banner motd</span> # Acceso restringido. Solo personal autorizado. #</pre>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 3 · Configurar las interfaces IP</div></div>
+    <p>El router necesita una IP en cada interfaz: la <strong>WAN</strong> (hacia el ISP) y la <strong>LAN</strong> (hacia el switch interno).</p>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">interfaces WAN y LAN</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cm">! Interfaz WAN — conectada al modem del ISP</span>
+<span class="cd">interface</span> GigabitEthernet0/0/0
+  <span class="cd">description</span> <span class="vl">Enlace-ISP</span>
+  <span class="cd">ip address dhcp</span>                     <span class="cm">! El ISP asigna la IP pública automáticamente</span>
+  <span class="cd">ip nat outside</span>                      <span class="cm">! Marcar como interfaz exterior</span>
+  <span class="cd">no shutdown</span>                         <span class="cm">! Activar el puerto</span>
+
+<span class="cm">! Interfaz LAN — conectada al switch core</span>
+<span class="cm">! (se deja sin IP; las IPs van en subinterfaces por VLAN)</span>
+<span class="cd">interface</span> GigabitEthernet0/0/1
+  <span class="cd">description</span> <span class="vl">Red-Interna</span>
+  <span class="cd">no shutdown</span>
+
+<span class="cm">! Subinterfaz para VLAN 10 - Administración</span>
+<span class="cd">interface</span> GigabitEthernet0/0/1.10
+  <span class="cd">encapsulation dot1Q</span> <span class="vl">10</span>
+  <span class="cd">ip address</span> <span class="vl">192.168.10.1 255.255.255.0</span>
+  <span class="cd">ip nat inside</span>
+
+<span class="cm">! Subinterfaz para VLAN 20 - Usuarios</span>
+<span class="cd">interface</span> GigabitEthernet0/0/1.20
+  <span class="cd">encapsulation dot1Q</span> <span class="vl">20</span>
+  <span class="cd">ip address</span> <span class="vl">192.168.20.1 255.255.255.0</span>
+  <span class="cd">ip nat inside</span>
+
+<span class="cm">! Subinterfaz para VLAN 30 - Impresoras</span>
+<span class="cd">interface</span> GigabitEthernet0/0/1.30
+  <span class="cd">encapsulation dot1Q</span> <span class="vl">30</span>
+  <span class="cd">ip address</span> <span class="vl">192.168.30.1 255.255.255.0</span>
+  <span class="cd">ip nat inside</span></pre>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 4 · Configurar NAT y ruta predeterminada</div></div>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">NAT overload + ruta default</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cm">! Permitir que toda la red interna salga a Internet con una sola IP pública</span>
+<span class="cd">access-list 1 permit</span> <span class="vl">192.168.0.0 0.0.255.255</span>
+<span class="cd">ip nat inside source list 1</span> interface GigabitEthernet0/0/0 overload
+
+<span class="cm">! Ruta predeterminada: todo lo que no conoce, lo manda al ISP</span>
+<span class="cd">ip route</span> <span class="vl">0.0.0.0 0.0.0.0</span> GigabitEthernet0/0/0
+
+<span class="cm">! Servidor DNS (para resolución de nombres en el router)</span>
+<span class="cd">ip name-server</span> <span class="vl">8.8.8.8 8.8.4.4</span>
+
+<span class="cm">! Guardar toda la configuración en la memoria no volátil</span>
+<span class="cd">end</span>
+<span class="cd">write memory</span></pre>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 5 · Verificar el router</div></div>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">comandos de verificación</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cd">show ip interface brief</span>             <span class="cm">! Ver estado de todas las interfaces (up/down + IP)</span>
+<span class="cd">show ip route</span>                       <span class="cm">! Ver tabla de enrutamiento</span>
+<span class="cd">show running-config</span>                 <span class="cm">! Ver la configuración actual completa</span>
+<span class="cd">ping</span> <span class="vl">8.8.8.8</span>                        <span class="cm">! Probar conectividad a Internet</span></pre>
+    </div>
+
+    <div class="ib cyan">
+      <div class="ib-t">💡 Buenas prácticas en routers</div>
+      <ul>
+        <li>Siempre usar <code>enable secret</code> — nunca <code>enable password</code> (este guarda la clave sin cifrar).</li>
+        <li>Activar <code>service password-encryption</code> para cifrar las contraseñas visibles en el archivo de configuración.</li>
+        <li>Configurar <code>exec-timeout 5 0</code> en las líneas de consola y VTY para cerrar sesiones inactivas.</li>
+        <li>Siempre ejecutar <code>write memory</code> antes de salir; sin esto la configuración se pierde al reiniciar.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2A CONCEPTO -->
+  <section class="sec" id="sw-concepto">
+    <div class="sh"><div class="sn">2A</div><h2 class="st">Switches y VLANs — Concepto</h2></div>
+
+    <div class="concept">
+      <div class="concept-title">¿Qué es un switch y una VLAN?</div>
+      <p>Un <strong>switch</strong> conecta múltiples dispositivos dentro de la misma red local, reenviando los datos solo al puerto destino correcto (a diferencia de un hub, que los manda a todos). Una <strong>VLAN</strong> (Virtual LAN) permite dividir un switch físico en varias redes lógicas independientes, mejorando la seguridad y el rendimiento sin hardware adicional.</p>
+    </div>
+
+    <div class="cg">
+      <div class="cc"><div class="cc-h"><div class="cc-ico">📋</div><div class="cc-name">Tabla MAC</div></div><p>El switch aprende qué dirección MAC está conectada a cada puerto y reenvía los frames solo al destino correcto, evitando el tráfico innecesario.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🏷️</div><div class="cc-name">VLAN</div></div><p>Segmento lógico de red. Los dispositivos en VLAN 10 no pueden hablar con los de VLAN 20 a menos que el tráfico pase por un router (enrutamiento inter-VLAN).</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🔌</div><div class="cc-name">Puerto Access</div></div><p>Puerto que pertenece a una sola VLAN. El dispositivo conectado no sabe que existen VLANs; simplemente recibe y envía datos normalmente.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🔗</div><div class="cc-name">Puerto Trunk</div></div><p>Puerto que transporta tráfico de múltiples VLANs simultáneamente usando etiquetas 802.1Q. Se usa entre switch y router, o entre dos switches.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🏷️</div><div class="cc-name">IEEE 802.1Q</div></div><p>Estándar que define cómo se etiquetan los frames Ethernet para identificar a qué VLAN pertenecen cuando viajan por un enlace trunk.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🌳</div><div class="cc-name">STP</div></div><p><em>Spanning Tree Protocol.</em> Evita bucles en la red bloqueando automáticamente rutas redundantes. Los puertos en estado STP muestran color ámbar en Packet Tracer.</p></div>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Modo de puerto</th><th>Función</th><th>Cuándo usarlo</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Access</strong></td><td>Pertenece a una sola VLAN</td><td>Conectar PCs, impresoras, teléfonos</td><td><code>Fa0/2 → VLAN 10</code></td></tr>
+          <tr><td><strong>Trunk</strong></td><td>Transporta múltiples VLANs etiquetadas</td><td>Enlace switch↔router o switch↔switch</td><td><code>Gi0/1 → VLAN 10,20,30</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 2B PASOS -->
+  <section class="sec" id="sw-pasos">
+    <div class="sh"><div class="sn">2B</div><h2 class="st">Switches y VLANs — Paso a paso</h2></div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 1 · Acceder al switch</div></div>
+    <p>Igual que el router: cable de consola al puerto <strong>CONSOLE</strong> del switch → PuTTY Serial a 9600 bps. El prompt inicial es <code>Switch&gt;</code>.</p>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 2 · Crear las VLANs</div></div>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">crear VLANs y asignar nombres</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cd">enable</span>
+<span class="cd">configure terminal</span>
+<span class="cd">hostname</span> <span class="vl">Switch-Core</span>
+
+<span class="cm">! Crear y nombrar cada VLAN</span>
+<span class="kw">vlan 10</span>
+  <span class="cd">name</span> <span class="vl">ADMINISTRACION</span>
+<span class="kw">vlan 20</span>
+  <span class="cd">name</span> <span class="vl">USUARIOS</span>
+<span class="kw">vlan 30</span>
+  <span class="cd">name</span> <span class="vl">IMPRESORAS</span>
+<span class="cd">exit</span>
+
+<span class="cm">! Verificar que se crearon correctamente</span>
+<span class="cd">show vlan brief</span></pre>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 3 · Configurar el puerto trunk hacia el router</div></div>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">puerto trunk (802.1Q)</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cm">! Puerto que conecta el switch con el router (uplink)</span>
+<span class="cd">interface</span> GigabitEthernet0/1
+  <span class="cd">description</span> <span class="vl">Uplink-Router</span>
+  <span class="cd">switchport mode trunk</span>
+  <span class="cd">switchport trunk allowed vlan</span> <span class="vl">10,20,30</span>      <span class="cm">! Solo las VLANs necesarias</span>
+  <span class="cd">switchport trunk native vlan</span> <span class="vl">99</span>             <span class="cm">! VLAN nativa diferente de la 1 (seguridad)</span>
+  <span class="cd">no shutdown</span>
+
+<span class="cm">! Verificar el trunk</span>
+<span class="cd">show interfaces trunk</span></pre>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 4 · Configurar los puertos de acceso</div></div>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">puertos access por departamento</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cm">! Fa0/2–Fa0/5 → Administración (VLAN 10)</span>
+<span class="cd">interface range</span> FastEthernet0/2 - 5
+  <span class="cd">description</span> <span class="vl">Puestos-Admin</span>
+  <span class="cd">switchport mode access</span>
+  <span class="cd">switchport access vlan</span> <span class="vl">10</span>
+  <span class="cd">spanning-tree portfast</span>               <span class="cm">! Activar inmediatamente (sin esperar STP)</span>
+  <span class="cd">no shutdown</span>
+
+<span class="cm">! Fa0/6–Fa0/18 → Usuarios (VLAN 20)</span>
+<span class="cd">interface range</span> FastEthernet0/6 - 18
+  <span class="cd">description</span> <span class="vl">Puestos-Usuarios</span>
+  <span class="cd">switchport mode access</span>
+  <span class="cd">switchport access vlan</span> <span class="vl">20</span>
+  <span class="cd">spanning-tree portfast</span>
+  <span class="cd">no shutdown</span>
+
+<span class="cm">! Fa0/19–Fa0/22 → Impresoras (VLAN 30)</span>
+<span class="cd">interface range</span> FastEthernet0/19 - 22
+  <span class="cd">description</span> <span class="vl">Impresoras-Red</span>
+  <span class="cd">switchport mode access</span>
+  <span class="cd">switchport access vlan</span> <span class="vl">30</span>
+  <span class="cd">spanning-tree portfast</span>
+  <span class="cd">no shutdown</span>
+
+<span class="cm">! Fa0/24 → Access Point WiFi (VLAN 20)</span>
+<span class="cd">interface</span> FastEthernet0/24
+  <span class="cd">description</span> <span class="vl">Access-Point-WiFi</span>
+  <span class="cd">switchport mode access</span>
+  <span class="cd">switchport access vlan</span> <span class="vl">20</span>
+  <span class="cd">no shutdown</span>
+
+<span class="cm">! Deshabilitar puertos sin uso (seguridad)</span>
+<span class="cd">interface range</span> FastEthernet0/23, FastEthernet0/25 - 24
+  <span class="cd">shutdown</span>
+
+<span class="cd">end</span>
+<span class="cd">write memory</span></pre>
+    </div>
+
+    <div class="ib gold">
+      <div class="ib-t">⚠️ Puntos clave sobre trunking</div>
+      <ul>
+        <li>Siempre especificar las VLANs permitidas en el trunk con <code>allowed vlan</code> — nunca dejar el valor por defecto (permite todas).</li>
+        <li>Cambiar la <strong>VLAN nativa</strong> a una VLAN no usada (ej. 99) para prevenir ataques de VLAN hopping.</li>
+        <li>Usar <code>spanning-tree portfast</code> solo en puertos de acceso que conectan dispositivos finales, nunca en trunks.</li>
+      </ul>
+    </div>
+  </section>
+  
+  <section class="sec" id="ip-concepto">
+    <div class="sh"><div class="sn">3A</div><h2 class="st">Direcciones IP — Concepto</h2></div>
+
+    <div class="concept">
+      <div class="concept-title">¿Qué es una dirección IP?</div>
+      <p>Una <strong>dirección IP</strong> es el identificador único que se asigna a cada dispositivo en una red para que pueda enviar y recibir datos. En redes locales empresariales se usan <strong>IPs privadas</strong> (no enrutables en Internet) combinadas con NAT para compartir una sola IP pública.</p>
+    </div>
+
+    <div class="cg">
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🔢</div><div class="cc-name">IPv4</div></div><p>Formato de 32 bits representado en 4 grupos decimales: <code>192.168.20.10</code>. Permite aprox. 4.300 millones de direcciones únicas.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🗂️</div><div class="cc-name">Máscara de subred</div></div><p>Define qué parte de la IP identifica la red y cuál al dispositivo. <code>/24</code> = <code>255.255.255.0</code> → hasta 254 hosts por subred.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🚪</div><div class="cc-name">Gateway</div></div><p>IP del router de la subred. Todo el tráfico que sale de la red local hacia otras redes pasa por esta dirección.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🌐</div><div class="cc-name">DNS</div></div><p>Traduce nombres de dominio (<code>google.com</code>) a IPs. Sin DNS, los usuarios tendrían que recordar IPs numéricas para cada sitio.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">⚡</div><div class="cc-name">DHCP</div></div><p>Servidor que asigna automáticamente IP, máscara, gateway y DNS a cada dispositivo al conectarse. Elimina la necesidad de configuración manual en los clientes.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">📌</div><div class="cc-name">IP Estática</div></div><p>Dirección asignada manualmente que no cambia. Indispensable en servidores, routers, switches, impresoras y cámaras IP.</p></div>
+    </div>
+
+    <p><strong>Rangos de IPs privadas</strong> (no se usan en Internet directamente):</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Clase</th><th>Rango</th><th>Notación CIDR</th><th>Hosts disponibles</th><th>Uso típico</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td><code>10.0.0.0 – 10.255.255.255</code></td><td><code>/8</code></td><td>~16 millones</td><td>Grandes corporaciones</td></tr>
+          <tr><td>B</td><td><code>172.16.0.0 – 172.31.255.255</code></td><td><code>/12</code></td><td>~1 millón</td><td>Medianas empresas</td></tr>
+          <tr><td>C</td><td><code>192.168.0.0 – 192.168.255.255</code></td><td><code>/24</code></td><td>254 por subred</td><td>Pequeñas empresas / hogar</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3B PASOS -->
+  <section class="sec" id="ip-pasos">
+    <div class="sh"><div class="sn">3B</div><h2 class="st">Direcciones IP — Paso a paso</h2></div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Esquema de direccionamiento propuesto</div></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Dispositivo</th><th>IP / Rango</th><th>Máscara</th><th>Gateway</th><th>VLAN</th><th>Tipo</th></tr></thead>
+        <tbody>
+          <tr><td>Router (LAN)</td><td><code>192.168.x.1</code></td><td><code>/24</code></td><td>—</td><td>Todas</td><td>Estática</td></tr>
+          <tr><td>Switch Core</td><td><code>192.168.1.2</code></td><td><code>/24</code></td><td><code>192.168.1.1</code></td><td>—</td><td>Estática</td></tr>
+          <tr><td>Servidor DHCP/DNS</td><td><code>192.168.10.5</code></td><td><code>/24</code></td><td><code>192.168.10.1</code></td><td>10</td><td>Estática</td></tr>
+          <tr><td>Access Point</td><td><code>192.168.20.2</code></td><td><code>/24</code></td><td><code>192.168.20.1</code></td><td>20</td><td>Estática</td></tr>
+          <tr><td>Impresoras</td><td><code>192.168.30.10–.20</code></td><td><code>/24</code></td><td><code>192.168.30.1</code></td><td>30</td><td>Estática</td></tr>
+          <tr><td>PCs y laptops</td><td><code>192.168.20.10–.100</code></td><td><code>/24</code></td><td><code>192.168.20.1</code></td><td>20</td><td>DHCP</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 1 · Configurar DHCP en el Router</div></div>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">pools DHCP por VLAN — Router Cisco</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cd">enable</span>
+<span class="cd">configure terminal</span>
+
+<span class="cm">! Excluir IPs reservadas para dispositivos estáticos</span>
+<span class="cd">ip dhcp excluded-address</span> <span class="vl">192.168.10.1 192.168.10.9</span>
+<span class="cd">ip dhcp excluded-address</span> <span class="vl">192.168.20.1 192.168.20.9</span>
+<span class="cd">ip dhcp excluded-address</span> <span class="vl">192.168.30.1 192.168.30.9</span>
+
+<span class="cm">! Pool VLAN 10 - Administración</span>
+<span class="kw">ip dhcp pool</span> <span class="vl">VLAN10-ADMIN</span>
+  <span class="cd">network</span>        <span class="vl">192.168.10.0 255.255.255.0</span>
+  <span class="cd">default-router</span> <span class="vl">192.168.10.1</span>
+  <span class="cd">dns-server</span>     <span class="vl">8.8.8.8 8.8.4.4</span>
+  <span class="cd">lease</span>          <span class="vl">7</span>                       <span class="cm">! 7 días</span>
+
+<span class="cm">! Pool VLAN 20 - Usuarios y Wi-Fi</span>
+<span class="kw">ip dhcp pool</span> <span class="vl">VLAN20-USUARIOS</span>
+  <span class="cd">network</span>        <span class="vl">192.168.20.0 255.255.255.0</span>
+  <span class="cd">default-router</span> <span class="vl">192.168.20.1</span>
+  <span class="cd">dns-server</span>     <span class="vl">8.8.8.8 8.8.4.4</span>
+  <span class="cd">lease</span>          <span class="vl">7</span>
+
+<span class="cm">! Pool VLAN 30 - Impresoras</span>
+<span class="kw">ip dhcp pool</span> <span class="vl">VLAN30-IMPRESORAS</span>
+  <span class="cd">network</span>        <span class="vl">192.168.30.0 255.255.255.0</span>
+  <span class="cd">default-router</span> <span class="vl">192.168.30.1</span>
+  <span class="cd">dns-server</span>     <span class="vl">8.8.8.8</span>
+  <span class="cd">lease</span>          <span class="vl">0 12</span>                    <span class="cm">! 12 horas</span>
+
+<span class="cd">end</span>
+<span class="cd">write memory</span>
+
+<span class="cm">! Verificar concesiones DHCP activas</span>
+<span class="cd">show ip dhcp binding</span></pre>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 2 · Configurar IP estática en Windows</div></div>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">IP estática — cmd como Administrador</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cm">:: Asignar IP estática (ej. para una impresora en VLAN 30)</span>
+<span class="cd">netsh interface ip set address</span> <span class="vl">"Ethernet"</span> static <span class="vl">192.168.30.10 255.255.255.0 192.168.30.1</span>
+
+<span class="cm">:: Configurar el servidor DNS</span>
+<span class="cd">netsh interface ip set dns</span> <span class="vl">"Ethernet"</span> static <span class="vl">8.8.8.8</span>
+
+<span class="cm">:: Verificar la configuración aplicada</span>
+<span class="cd">ipconfig</span> /all</pre>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 3 · Diagnóstico de conectividad</div></div>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">pruebas desde cmd de Windows</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cm">:: Ver IP asignada</span>
+<span class="cd">ipconfig</span>
+
+<span class="cm">:: Probar conexión al gateway (router)</span>
+<span class="cd">ping</span> <span class="vl">192.168.20.1</span>
+
+<span class="cm">:: Probar conexión a Internet (por IP, sin DNS)</span>
+<span class="cd">ping</span> <span class="vl">8.8.8.8</span>
+
+<span class="cm">:: Probar resolución de nombres (DNS)</span>
+<span class="cd">ping</span> <span class="vl">google.com</span>
+
+<span class="cm">:: Ver la ruta que siguen los paquetes</span>
+<span class="cd">tracert</span> <span class="vl">8.8.8.8</span>
+
+<span class="cm">:: Renovar IP asignada por DHCP</span>
+<span class="cd">ipconfig</span> /release
+<span class="cd">ipconfig</span> /renew</pre>
+    </div>
+  </section>
+
+
+
+
+  <section class="sec" id="wifi-concepto">
+    <div class="sh"><div class="sn">4A</div><h2 class="st">Red Inalámbrica — Concepto</h2></div>
+
+    <div class="concept">
+      <div class="concept-title">¿Qué es un Access Point?</div>
+      <p>Un <strong>Access Point (AP)</strong> es el dispositivo que extiende la red cableada de forma inalámbrica mediante Wi-Fi (IEEE 802.11). Permite que laptops, smartphones y tablets se conecten a la red interna sin necesidad de cable. El AP se conecta al switch y opera en la VLAN asignada a los usuarios.</p>
+    </div>
+
+    <div class="cg">
+      <div class="cc"><div class="cc-h"><div class="cc-ico">📡</div><div class="cc-name">SSID</div></div><p><em>Service Set Identifier.</em> El nombre visible de la red Wi-Fi. Se puede tener múltiples SSIDs en un AP (ej. uno para empleados y otro para invitados).</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🔑</div><div class="cc-name">WPA3 / WPA2</div></div><p>Protocolo de autenticación y cifrado para Wi-Fi. <strong>WPA3</strong> es el más seguro (2018+). <strong>WPA2-AES</strong> es el estándar empresarial mínimo aceptable. Nunca usar WEP o WPA.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">📻</div><div class="cc-name">Bandas de frecuencia</div></div><p><strong>2.4 GHz:</strong> mayor alcance, más interferencia. <strong>5 GHz:</strong> más velocidad y menos interferencia, menor alcance. Los AP modernos soportan ambas (dual-band).</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">📶</div><div class="cc-name">Canal Wi-Fi</div></div><p>En 2.4 GHz los canales no solapados son 1, 6 y 11. Asignando canales distintos a APs vecinos se evita interferencia entre ellos.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🏢</div><div class="cc-name">Red de invitados</div></div><p>SSID separado en una VLAN aislada con acceso solo a Internet. Impide que los visitantes accedan a recursos internos de la empresa.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">⚙️</div><div class="cc-name">Modo del AP</div></div><p>El AP debe configurarse en modo <strong>Access Point</strong> (no en modo router/gateway). El DHCP debe estar desactivado en el AP — lo gestiona el router central.</p></div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="wifi-pasos">
+    <div class="sh"><div class="sn">4B</div><h2 class="st">Red Inalámbrica — Paso a paso</h2></div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 1 · Conectar el AP al switch</div></div>
+    <p>Conectá el AP al puerto <code>Fa0/24</code> del switch con un cable directo. Ese puerto ya debe estar configurado en modo access en la VLAN 20 (sección 2B).</p>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 2 · Acceder a la interfaz del AP</div></div>
+    <div class="steps">
+      <div class="step"><div class="sl"><div class="sd">1</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Conectar una PC al AP por cable temporal</div><p class="s-desc">La mayoría de los AP tienen una IP de gestión por defecto (ej. <code>192.168.0.1</code> o <code>192.168.1.1</code>). Revisá el manual del fabricante.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd">2</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Abrir el navegador web</div><p class="s-desc">Ingresar la IP del AP en la barra de dirección (ej. <code>http://192.168.0.1</code>). Iniciar sesión con las credenciales por defecto del fabricante (generalmente <code>admin / admin</code>).</p></div></div>
+      <div class="step"><div class="sl"><div class="sd">3</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Cambiar la contraseña de administración</div><p class="s-desc">Lo primero antes de cualquier configuración. Ir a <strong>Administration → Password</strong> y cambiarla por una contraseña segura.</p></div></div>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 3 · Configurar los parámetros Wi-Fi</div></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Parámetro</th><th>Valor a configurar</th><th>¿Por qué?</th></tr></thead>
+        <tbody>
+          <tr><td>Modo del AP</td><td><code>Access Point</code></td><td>No actúa como router ni asigna IPs</td></tr>
+          <tr><td>SSID (Red empleados)</td><td><code>Empresa-WiFi</code></td><td>No usar nombre del ISP ni datos sensibles</td></tr>
+          <tr><td>Seguridad</td><td><code>WPA2-AES</code> o <code>WPA3</code></td><td>Nunca WEP ni WPA1 (vulnerables)</td></tr>
+          <tr><td>Contraseña</td><td>Mínimo 12 caracteres mixtos</td><td>Resistencia a ataques de diccionario</td></tr>
+          <tr><td>Banda</td><td><code>5 GHz</code> preferida</td><td>Menor interferencia en oficinas</td></tr>
+          <tr><td>Canal</td><td><code>Auto</code> o fijo (1, 6, 11 en 2.4GHz)</td><td>Evitar solapamiento con APs vecinos</td></tr>
+          <tr><td>DHCP en el AP</td><td><strong>Desactivado</strong></td><td>El router lo gestiona centralmente</td></tr>
+          <tr><td>IP de gestión del AP</td><td><code>192.168.20.2</code> (estática)</td><td>Acceso de administración siempre predecible</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 4 · Configurar red de invitados (opcional pero recomendado)</div></div>
+    <div class="steps">
+      <div class="step"><div class="sl"><div class="sd">1</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Crear un segundo SSID</div><p class="s-desc">En la interfaz del AP, agregar un nuevo SSID: <code>Empresa-Invitados</code>. Asociarlo a la VLAN 40 (deberás crear esta VLAN en el switch y agregar un pool DHCP en el router).</p></div></div>
+      <div class="step"><div class="sl"><div class="sd">2</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Activar el aislamiento de clientes</div><p class="s-desc">Activar la opción <strong>Client Isolation</strong> en la red de invitados para que los dispositivos conectados no puedan comunicarse entre sí ni con la red interna.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd">3</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Limitar el ancho de banda</div><p class="s-desc">Usar la función de QoS o límite de velocidad del AP para restringir a los invitados (ej. máximo 5 Mbps por cliente) y proteger el ancho de banda de la empresa.</p></div></div>
+    </div>
+
+    <div class="ib gold">
+      <div class="ib-t">⚠️ Errores comunes en Wi-Fi empresarial</div>
+      <ul>
+        <li>Dejar el SSID y contraseña por defecto del fabricante — son las primeras que prueba un atacante.</li>
+        <li>Dejar el DHCP del AP activado — genera conflictos de IP con el servidor DHCP del router.</li>
+        <li>Usar WEP: fue roto en 2001 y puede crackearse en minutos con herramientas gratuitas.</li>
+        <li>No separar la red de invitados de la red corporativa.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="sec" id="seg-concepto">
+    <div class="sh"><div class="sn">5A</div><h2 class="st">Seguridad Básica — Concepto</h2></div>
+
+    <div class="concept">
+      <div class="concept-title">Seguridad en capas</div>
+      <p>La seguridad de red no es un componente único — es una <strong>estrategia en capas</strong> donde cada dispositivo y cada capa del modelo OSI contribuye. El principio es: si una capa falla, las demás siguen protegiendo. Los controles que se implementan en este manual cubren las capas más críticas de una red empresarial básica.</p>
+    </div>
+
+    <div class="cg">
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🔥</div><div class="cc-name">Firewall</div></div><p>Filtra el tráfico entrante y saliente según reglas. Puede ser hardware perimetral o el router configurado con ACLs. Primera línea de defensa.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🛡️</div><div class="cc-name">ACL</div></div><p><em>Access Control Lists.</em> Reglas en el router que permiten o deniegan tráfico según IP, protocolo o puerto. Son el firewall básico de Cisco IOS.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🏷️</div><div class="cc-name">Segmentación VLANs</div></div><p>Aislar departamentos en VLANs limita el alcance de un incidente. Un dispositivo comprometido en VLAN 20 no puede acceder automáticamente a VLAN 10.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🔒</div><div class="cc-name">SSH</div></div><p>Protocolo de acceso remoto cifrado. Reemplaza a Telnet, que transmite usuarios y contraseñas en texto plano legible por cualquier analizador de red.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🧱</div><div class="cc-name">Port Security</div></div><p>Limita cuántas MACs puede registrar un puerto del switch. Impide que alguien conecte un hub o switch no autorizado y agregue dispositivos desconocidos.</p></div>
+      <div class="cc"><div class="cc-h"><div class="cc-ico">🔑</div><div class="cc-name">Contraseñas seguras</div></div><p>La primera barrera de acceso. Todos los dispositivos deben tener contraseñas fuertes (12+ chars, cifradas) distintas de las que vienen de fábrica.</p></div>
+    </div>
+  </section>
+  <section class="sec" id="seg-pasos">
+    <div class="sh"><div class="sn">5B</div><h2 class="st">Seguridad Básica — Paso a paso</h2></div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 1 · Habilitar SSH (reemplazar Telnet)</div></div>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">SSH v2 en router y switch</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cd">configure terminal</span>
+
+<span class="cm">! Requerido para generar claves RSA</span>
+<span class="cd">ip domain-name</span> <span class="vl">empresa.local</span>
+<span class="cd">crypto key generate rsa modulus</span> <span class="vl">2048</span>     <span class="cm">! Genera el par de claves RSA</span>
+<span class="cd">ip ssh version 2</span>                          <span class="cm">! Usar SSH v2 (v1 tiene vulnerabilidades)</span>
+<span class="cd">ip ssh time-out</span> <span class="vl">60</span>                        <span class="cm">! Timeout de autenticación: 60 segundos</span>
+<span class="cd">ip ssh authentication-retries</span> <span class="vl">3</span>          <span class="cm">! Máximo 3 intentos fallidos</span>
+
+<span class="cm">! Crear usuario local para SSH</span>
+<span class="cd">username</span> <span class="vl">admin</span> privilege 15 secret <span class="vl">Admin$2024</span>
+
+<span class="cm">! Líneas VTY: solo SSH, autenticación local</span>
+<span class="cd">line vty 0 4</span>
+  <span class="cd">login local</span>
+  <span class="cd">transport input ssh</span>                     <span class="cm">! Sin Telnet</span>
+  <span class="cd">exec-timeout</span> <span class="vl">5 0</span>
+
+<span class="cd">end</span>
+<span class="cd">write memory</span></pre>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 2 · Implementar ACLs (firewall básico)</div></div>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">ACL — aislar VLANs entre sí</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cd">configure terminal</span>
+
+<span class="cm">! ACL 100: bloquear que VLAN 20 (Usuarios) acceda a VLAN 10 (Admin)</span>
+<span class="cd">ip access-list extended</span> <span class="vl">BLOQUEAR-USUARIOS-A-ADMIN</span>
+  <span class="cd">deny ip</span>   <span class="vl">192.168.20.0 0.0.0.255</span> <span class="vl">192.168.10.0 0.0.0.255</span>    <span class="cm">! Bloquear</span>
+  <span class="cd">permit ip</span> <span class="vl">any any</span>                                              <span class="cm">! Permitir todo lo demás</span>
+
+<span class="cm">! Aplicar la ACL a la subinterfaz de entrada de VLAN 20</span>
+<span class="cd">interface</span> GigabitEthernet0/0/1.20
+  <span class="cd">ip access-group</span> <span class="vl">BLOQUEAR-USUARIOS-A-ADMIN</span> in
+
+<span class="cm">! Verificar las ACLs configuradas</span>
+<span class="cd">show ip access-lists</span></pre>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 3 · Port Security en el switch</div></div>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">Port Security — limitar dispositivos por puerto</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cm">! Aplicar a un rango de puertos de usuarios</span>
+<span class="cd">interface range</span> FastEthernet0/6 - 18
+  <span class="cd">switchport mode access</span>
+  <span class="cd">switchport port-security</span>                        <span class="cm">! Activar Port Security</span>
+  <span class="cd">switchport port-security maximum</span> <span class="vl">1</span>              <span class="cm">! Solo 1 MAC por puerto</span>
+  <span class="cd">switchport port-security mac-address sticky</span>     <span class="cm">! Aprender la MAC automáticamente</span>
+  <span class="cd">switchport port-security violation restrict</span>     <span class="cm">! Registrar sin apagar el puerto</span>
+
+<span class="cm">! Verificar el estado de Port Security</span>
+<span class="cd">show port-security interface</span> FastEthernet0/6</pre>
+    </div>
+
+    <div class="sub-sh"><div class="sub-dot"></div><div class="sub-title">Paso 4 · Deshabilitar servicios innecesarios</div></div>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">hardening básico del router</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cd">configure terminal</span>
+
+<span class="cd">no cdp run</span>                               <span class="cm">! Deshabilitar CDP (descubrimiento de vecinos)</span>
+<span class="cd">no ip http server</span>                        <span class="cm">! Deshabilitar servidor web HTTP</span>
+<span class="cd">no ip http secure-server</span>                 <span class="cm">! Deshabilitar HTTPS de gestión (si no lo usás)</span>
+<span class="cd">no service tcp-small-servers</span>             <span class="cm">! Deshabilitar servicios TCP menores</span>
+<span class="cd">no service udp-small-servers</span>             <span class="cm">! Deshabilitar servicios UDP menores</span>
+
+<span class="cm">! Deshabilitar puertos de switch sin uso</span>
+<span class="cm">! (esto se hace en el switch, no en el router)</span>
+<span class="cd">interface range</span> FastEthernet0/23, FastEthernet0/25 - 24
+  <span class="cd">shutdown</span>
+  <span class="cd">switchport access vlan</span> <span class="vl">99</span>              <span class="cm">! Mover a VLAN no usada</span>
+
+<span class="cd">end</span>
+<span class="cd">write memory</span></pre>
+    </div>
+
+    <div class="ib blue">
+      <div class="ib-t">🔐 Checklist de seguridad mínima</div>
+      <ul>
+        <li>Cambiar contraseñas por defecto en <strong>todos</strong> los dispositivos antes de conectarlos.</li>
+        <li>Activar <code>service password-encryption</code> en routers y switches Cisco.</li>
+        <li>Usar <code>enable secret</code>, nunca <code>enable password</code>.</li>
+        <li>Reemplazar Telnet por SSH (<code>transport input ssh</code>).</li>
+        <li>Deshabilitar puertos del switch que no estén en uso.</li>
+        <li>Usar WPA3 o WPA2-AES en todas las redes Wi-Fi.</li>
+        <li>Actualizar firmware de routers, switches y APs periódicamente.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="sec" id="pt-intro">
+    <div class="sh"><div class="sn sn teal">PT</div><h2 class="st">Guía Packet Tracer — ¿Qué vas a construir?</h2></div>
+    <p><strong>Cisco Packet Tracer</strong> es un simulador gratuito que permite construir, configurar y probar una red virtualmente antes de tocar hardware real. Esta guía te lleva paso a paso para recrear la red completa de este manual.</p>
+
+    <div class="nd">
+      <div class="nd-lbl">Lo que vas a construir — 7 dispositivos, 3 VLANs, Wi-Fi</div>
+      <div class="dl"><div class="dn net"><div class="di">☁️</div>Cloud<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">Internet PT</span></div></div>
+      <div class="dlv"></div>
+      <div class="dl"><div class="dn rt"><div class="di">🔀</div>Router 4331<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">Gi0/0/0 · Gi0/0/1</span></div></div>
+      <div class="dlv"></div>
+      <div class="dl"><div class="dn sw"><div class="di">🔌</div>Switch 2960<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">Gi0/1 trunk</span></div></div>
+      <div style="display:flex;justify-content:center;gap:32px"><div class="dlv"></div><div class="dlv"></div><div class="dlv"></div><div class="dlv"></div></div>
+      <div class="dl" style="gap:10px;align-items:flex-start">
+        <div class="dn sw" style="min-width:90px"><div class="di">🖥️</div>PC-Admin<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">VLAN 10</span></div>
+        <div class="dn"    style="min-width:90px"><div class="di">💻</div>PC-Usuario<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">VLAN 20</span></div>
+        <div class="dn"    style="min-width:90px"><div class="di">🖨️</div>Impresora<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">VLAN 30</span></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:5px">
+          <div class="dn ap" style="min-width:90px"><div class="di">📡</div>AP WiFi<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">VLAN 20</span></div>
+          <div class="dlv" style="height:14px"></div>
+          <div class="dn ap" style="min-width:90px;border-style:dashed"><div class="di">💻</div>Laptop<br><span style="font-size:9px;font-family:'JetBrains Mono',monospace;">WiFi DHCP</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tw">
+      <table>
+        <thead><tr><th>Dispositivo en PT</th><th>Modelo</th><th>Categoría</th><th>Cantidad</th></tr></thead>
+        <tbody>
+          <tr><td>Router</td><td><code>4331</code></td><td>Routers → 4000 Series</td><td>1</td></tr>
+          <tr><td>Switch</td><td><code>2960</code></td><td>Switches → 2960</td><td>1</td></tr>
+          <tr><td>Access Point</td><td><code>AccessPoint-PT</code></td><td>Wireless Devices</td><td>1</td></tr>
+          <tr><td>PC de escritorio</td><td><code>PC-PT</code></td><td>End Devices</td><td>3</td></tr>
+          <tr><td>Laptop</td><td><code>Laptop-PT</code></td><td>End Devices</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ib gold">
+      <div class="ib-t">⚠️ Nota sobre interfaces del Router 4331</div>
+      <ul>
+        <li>El 4331 usa <code>GigabitEthernet0/0/0</code> y <code>GigabitEthernet0/0/1</code> (con doble slash). Si tu versión de PT no lo tiene, usá el <strong>2911</strong> con <code>GigabitEthernet0/0</code> y <code>GigabitEthernet0/1</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="pt-p1">
+    <div class="sh"><div class="sn teal">P1</div><h2 class="st">PT · Agregar los dispositivos</h2></div>
+    <div class="steps">
+      <div class="step"><div class="sl"><div class="sd teal">1</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Crear un proyecto nuevo</div><p class="s-desc">Abrir Packet Tracer → <strong>File → New</strong>. Se abre un lienzo vacío.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd teal">2</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Seleccionar y colocar el Router 4331</div><p class="s-desc">En la barra inferior izquierda, clic en <strong>Routers</strong> → seleccioná el <code>4331</code> → clic en el lienzo para colocarlo en la parte superior.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd teal">3</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Seleccionar y colocar el Switch 2960</div><p class="s-desc">Clic en <strong>Switches</strong> → seleccioná el <code>2960-24TT</code> → colocalo debajo del router.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd teal">4</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Agregar el Access Point</div><p class="s-desc">Clic en <strong>Wireless Devices</strong> → seleccioná <code>AccessPoint-PT</code> → colocalo a la derecha del switch.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd teal">5</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Agregar 3 PCs y 1 Laptop</div><p class="s-desc">Clic en <strong>End Devices</strong> → colocar 3 <code>PC-PT</code> debajo del switch (una para cada VLAN) y 1 <code>Laptop-PT</code> cerca del AP.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd teal">6</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Renombrar cada dispositivo</div><p class="s-desc">Doble clic en el nombre debajo del ícono para editarlo: <code>Router-Empresa</code>, <code>Switch-Core</code>, <code>PC-Admin</code>, <code>PC-Usuario</code>, <code>Impresora</code>, <code>AP-WiFi</code>, <code>Laptop-WiFi</code>.</p></div></div>
+    </div>
+    <div class="ib cyan">
+      <div class="ib-t">💡 Tip de organización visual</div>
+      <ul>
+        <li>Usá la herramienta <strong>Place Note</strong> (ícono de nota amarilla en la barra lateral) para etiquetar áreas: "VLAN 10 – Admin", "VLAN 20 – Usuarios", etc.</li>
+        <li>Podés agrupar dispositivos con rectángulos de color desde la barra de herramientas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="pt-p2">
+    <div class="sh"><div class="sn teal">P2</div><h2 class="st">PT · Conectar los cables</h2></div>
+    <p>En la barra inferior seleccioná <strong>Connections</strong> (ícono del rayo). Usá la opción <strong>Automatically Choose Connection Type</strong> (rayo con signo de interrogación) para que PT elija el cable correcto.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Desde</th><th>Puerto origen</th><th>Hasta</th><th>Puerto destino</th></tr></thead>
+        <tbody>
+          <tr><td>Router-Empresa</td><td><code>GigabitEthernet0/0/1</code></td><td>Switch-Core</td><td><code>GigabitEthernet0/1</code></td></tr>
+          <tr><td>Switch-Core</td><td><code>FastEthernet0/2</code></td><td>PC-Admin</td><td><code>FastEthernet0</code></td></tr>
+          <tr><td>Switch-Core</td><td><code>FastEthernet0/6</code></td><td>PC-Usuario</td><td><code>FastEthernet0</code></td></tr>
+          <tr><td>Switch-Core</td><td><code>FastEthernet0/19</code></td><td>Impresora</td><td><code>FastEthernet0</code></td></tr>
+          <tr><td>Switch-Core</td><td><code>FastEthernet0/24</code></td><td>AP-WiFi</td><td><code>Port 0</code></td></tr>
+          <tr><td>Laptop-WiFi</td><td colspan="3">Se conecta al AP por Wi-Fi — no necesita cable</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ib blue">
+      <div class="ib-t">📌 Estado de los indicadores de enlace</div>
+      <ul>
+        <li>🟢 <strong>Verde</strong>: enlace activo — los dos extremos se detectan.</li>
+        <li>🟠 <strong>Ámbar</strong>: convergiendo (STP) — normal, espera unos segundos.</li>
+        <li>🔴 <strong>Rojo</strong>: puerto apagado o cable incorrecto.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="pt-p3">
+    <div class="sh"><div class="sn teal">P3</div><h2 class="st">PT · Configurar el Router</h2></div>
+    <p>Hacé clic en <strong>Router-Empresa</strong> → pestaña <strong>CLI</strong>. Si pregunta por el asistente de configuración, escribí <code>no</code> y presioná Enter.</p>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">Router-Empresa — configuración completa PT</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cd">enable</span>
+<span class="cd">configure terminal</span>
+
+<span class="cd">hostname</span> <span class="vl">Router-Empresa</span>
+<span class="cd">no ip domain-lookup</span>
+<span class="cd">enable secret</span> <span class="vl">Clave$Segura2024</span>
+<span class="cd">service password-encryption</span>
+
+<span class="cm">! Interfaz LAN física — sin IP (las IPs van en subinterfaces)</span>
+<span class="cd">interface</span> GigabitEthernet0/0/1
+  <span class="cd">no shutdown</span>
+
+<span class="cm">! Subinterfaz VLAN 10</span>
+<span class="cd">interface</span> GigabitEthernet0/0/1.10
+  <span class="cd">encapsulation dot1Q</span> <span class="vl">10</span>
+  <span class="cd">ip address</span> <span class="vl">192.168.10.1 255.255.255.0</span>
+
+<span class="cm">! Subinterfaz VLAN 20</span>
+<span class="cd">interface</span> GigabitEthernet0/0/1.20
+  <span class="cd">encapsulation dot1Q</span> <span class="vl">20</span>
+  <span class="cd">ip address</span> <span class="vl">192.168.20.1 255.255.255.0</span>
+
+<span class="cm">! Subinterfaz VLAN 30</span>
+<span class="cd">interface</span> GigabitEthernet0/0/1.30
+  <span class="cd">encapsulation dot1Q</span> <span class="vl">30</span>
+  <span class="cd">ip address</span> <span class="vl">192.168.30.1 255.255.255.0</span>
+
+<span class="cd">end</span>
+<span class="cd">write memory</span>
+
+<span class="cm">! Verificar: todas las subinterfaces deben estar up/up</span>
+<span class="cd">show ip interface brief</span></pre>
+    </div>
+  </section>
+
+  <section class="sec" id="pt-p4">
+    <div class="sh"><div class="sn teal">P4</div><h2 class="st">PT · Configurar el Switch</h2></div>
+    <p>Hacé clic en <strong>Switch-Core</strong> → pestaña <strong>CLI</strong>. Escribí <code>no</code> si aparece el asistente.</p>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">Switch-Core — VLANs, trunk y puertos de acceso</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cd">enable</span>
+<span class="cd">configure terminal</span>
+<span class="cd">hostname</span> <span class="vl">Switch-Core</span>
+
+<span class="cm">! Crear VLANs</span>
+<span class="kw">vlan 10</span>
+  <span class="cd">name</span> <span class="vl">ADMINISTRACION</span>
+<span class="kw">vlan 20</span>
+  <span class="cd">name</span> <span class="vl">USUARIOS</span>
+<span class="kw">vlan 30</span>
+  <span class="cd">name</span> <span class="vl">IMPRESORAS</span>
+<span class="cd">exit</span>
+
+<span class="cm">! Puerto trunk hacia el router</span>
+<span class="cd">interface</span> GigabitEthernet0/1
+  <span class="cd">switchport mode trunk</span>
+  <span class="cd">switchport trunk allowed vlan</span> <span class="vl">10,20,30</span>
+  <span class="cd">no shutdown</span>
+
+<span class="cm">! PC-Admin → VLAN 10</span>
+<span class="cd">interface</span> FastEthernet0/2
+  <span class="cd">switchport mode access</span>
+  <span class="cd">switchport access vlan</span> <span class="vl">10</span>
+  <span class="cd">spanning-tree portfast</span>
+  <span class="cd">no shutdown</span>
+
+<span class="cm">! PC-Usuario → VLAN 20</span>
+<span class="cd">interface</span> FastEthernet0/6
+  <span class="cd">switchport mode access</span>
+  <span class="cd">switchport access vlan</span> <span class="vl">20</span>
+  <span class="cd">spanning-tree portfast</span>
+  <span class="cd">no shutdown</span>
+
+<span class="cm">! Impresora → VLAN 30</span>
+<span class="cd">interface</span> FastEthernet0/19
+  <span class="cd">switchport mode access</span>
+  <span class="cd">switchport access vlan</span> <span class="vl">30</span>
+  <span class="cd">spanning-tree portfast</span>
+  <span class="cd">no shutdown</span>
+
+<span class="cm">! Access Point → VLAN 20</span>
+<span class="cd">interface</span> FastEthernet0/24
+  <span class="cd">switchport mode access</span>
+  <span class="cd">switchport access vlan</span> <span class="vl">20</span>
+  <span class="cd">no shutdown</span>
+
+<span class="cd">end</span>
+<span class="cd">write memory</span>
+<span class="cd">show vlan brief</span></pre>
+    </div>
+  </section>
+
+  <section class="sec" id="pt-p5">
+    <div class="sh"><div class="sn teal">P5</div><h2 class="st">PT · Configurar DHCP</h2></div>
+    <p>Volvé a la <strong>CLI del Router-Empresa</strong> para configurar el DHCP. Luego activalo en cada PC desde su interfaz gráfica.</p>
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">Router — pools DHCP para las 3 VLANs</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cd">enable</span>
+<span class="cd">configure terminal</span>
+
+<span class="cd">ip dhcp excluded-address</span> <span class="vl">192.168.10.1 192.168.10.9</span>
+<span class="cd">ip dhcp excluded-address</span> <span class="vl">192.168.20.1 192.168.20.9</span>
+<span class="cd">ip dhcp excluded-address</span> <span class="vl">192.168.30.1 192.168.30.9</span>
+
+<span class="kw">ip dhcp pool</span> <span class="vl">VLAN10-ADMIN</span>
+  <span class="cd">network</span> <span class="vl">192.168.10.0 255.255.255.0</span>
+  <span class="cd">default-router</span> <span class="vl">192.168.10.1</span>
+  <span class="cd">dns-server</span> <span class="vl">8.8.8.8</span>
+
+<span class="kw">ip dhcp pool</span> <span class="vl">VLAN20-USUARIOS</span>
+  <span class="cd">network</span> <span class="vl">192.168.20.0 255.255.255.0</span>
+  <span class="cd">default-router</span> <span class="vl">192.168.20.1</span>
+  <span class="cd">dns-server</span> <span class="vl">8.8.8.8</span>
+
+<span class="kw">ip dhcp pool</span> <span class="vl">VLAN30-IMPRESORAS</span>
+  <span class="cd">network</span> <span class="vl">192.168.30.0 255.255.255.0</span>
+  <span class="cd">default-router</span> <span class="vl">192.168.30.1</span>
+  <span class="cd">dns-server</span> <span class="vl">8.8.8.8</span>
+
+<span class="cd">end</span>
+<span class="cd">write memory</span></pre>
+    </div>
+    <p>En cada PC: clic en la PC → <strong>Desktop → IP Configuration → seleccioná DHCP</strong>. Debería aparecer la IP asignada en segundos.</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Dispositivo</th><th>IP esperada</th><th>Gateway esperado</th></tr></thead>
+        <tbody>
+          <tr><td>PC-Admin</td><td><code>192.168.10.10</code> (o siguiente)</td><td><code>192.168.10.1</code></td></tr>
+          <tr><td>PC-Usuario</td><td><code>192.168.20.10</code></td><td><code>192.168.20.1</code></td></tr>
+          <tr><td>Impresora</td><td><code>192.168.30.10</code></td><td><code>192.168.30.1</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ib cyan">
+      <div class="ib-t">💡 Si la PC no recibe IP por DHCP</div>
+      <ul>
+        <li>Verificar que el puerto del switch tenga la VLAN correcta: <code>show vlan brief</code>.</li>
+        <li>Verificar que la subinterfaz del router esté en estado up/up: <code>show ip interface brief</code>.</li>
+        <li>Desde la PC: Desktop → Command Prompt → <code>ipconfig /release</code> y luego <code>ipconfig /renew</code>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="pt-p6">
+    <div class="sh"><div class="sn teal">P6</div><h2 class="st">PT · Configurar el Wi-Fi</h2></div>
+    <div class="steps">
+      <div class="step"><div class="sl"><div class="sd teal">1</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Configurar el Access Point</div><p class="s-desc">Clic en <strong>AP-WiFi</strong> → pestaña <strong>Config</strong> → seleccioná <strong>Port 1</strong> en el menú izquierdo.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd teal">2</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Ingresar el SSID</div><p class="s-desc">En el campo <strong>SSID</strong> escribí <code>Empresa-WiFi</code>. Presioná Enter para confirmar.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd teal">3</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Configurar seguridad WPA2</div><p class="s-desc">En <strong>Authentication</strong> seleccioná <code>WPA2-PSK</code>. En <strong>PSK Pass Phrase</strong> escribí <code>EmpresaWiFi2024!</code>. Cifrado: <code>AES</code>.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd teal">4</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Verificar módulo Wi-Fi del Laptop</div><p class="s-desc">Clic en <strong>Laptop-WiFi</strong> → pestaña <strong>Physical</strong> → apagar el laptop → verificar que tiene el módulo <code>WPC300N</code> instalado en el slot. Si no está, arrastralo desde el panel de módulos → encender el laptop.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd teal">5</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Conectar el Laptop al Wi-Fi</div><p class="s-desc">Clic en Laptop-WiFi → <strong>Desktop → PC Wireless → Connect</strong> → seleccioná <code>Empresa-WiFi</code> → clic <strong>Connect</strong> → ingresá la contraseña → <strong>Connect</strong>.</p></div></div>
+      <div class="step"><div class="sl"><div class="sd teal">6</div><div class="sline"></div></div><div class="sb2"><div class="s-title">Verificar IP del Laptop</div><p class="s-desc">Desktop → <strong>IP Configuration → DHCP</strong>. El laptop debe recibir una IP <code>192.168.20.x</code> (VLAN 20, donde está el AP).</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="pt-p7">
+    <div class="sh"><div class="sn teal">P7</div><h2 class="st">PT · Verificar y probar la red</h2></div>
+    <p>Abrir el <strong>Command Prompt</strong> de cada dispositivo desde <strong>Desktop → Command Prompt</strong>.</p>
+
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">pruebas desde PC-Admin (VLAN 10)</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cm">:: Ver IP asignada — debe ser 192.168.10.x</span>
+<span class="cd">ipconfig</span>
+
+<span class="cm">:: Ping al gateway de VLAN 10 — debe responder</span>
+<span class="cd">ping</span> <span class="vl">192.168.10.1</span>
+
+<span class="cm">:: Ping a PC-Usuario en VLAN 20 — debe responder (router enruta entre VLANs)</span>
+<span class="cd">ping</span> <span class="vl">192.168.20.10</span>
+
+<span class="cm">:: Ping a Impresora en VLAN 30 — debe responder</span>
+<span class="cd">ping</span> <span class="vl">192.168.30.10</span></pre>
+    </div>
+
+    <div class="cb">
+      <div class="cb-h"><span class="cb-t">verificación final desde el Router</span><button class="cb-cp" onclick="cc(this)">Copiar</button></div>
+<pre><span class="cm">! Ver concesiones DHCP activas</span>
+<span class="cd">show ip dhcp binding</span>
+
+<span class="cm">! Ver tabla de rutas — debe tener C (connected) para las 3 VLANs</span>
+<span class="cd">show ip route</span>
+
+<span class="cm">! Ping del router a cada VLAN</span>
+<span class="cd">ping</span> <span class="vl">192.168.10.10</span>
+<span class="cd">ping</span> <span class="vl">192.168.20.10</span>
+<span class="cd">ping</span> <span class="vl">192.168.30.10</span></pre>
+    </div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Prueba</th><th>Resultado esperado</th><th>Si falla…</th></tr></thead>
+        <tbody>
+          <tr><td>PC recibe IP por DHCP</td><td>✅ IP en rango correcto de su VLAN</td><td>Revisar pool DHCP y VLAN del puerto del switch</td></tr>
+          <tr><td>Ping al gateway de su VLAN</td><td>✅ Responde normalmente</td><td>Verificar subinterfaz router: <code>show ip int brief</code></td></tr>
+          <tr><td>Ping entre VLANs distintas</td><td>✅ Responde (router enruta)</td><td>Verificar <code>encapsulation dot1Q</code> en subinterfaces</td></tr>
+          <tr><td>Laptop conectado al AP</td><td>✅ IP en <code>192.168.20.x</code></td><td>Revisar módulo WPC300N del laptop y credenciales del AP</td></tr>
+          <tr><td>VLANs con ACL aplicada</td><td>✅ Ping VLAN20→VLAN10 falla</td><td>Verificar que ACL está aplicada en la subinterfaz correcta</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ib cyan">
+      <div class="ib-t">💾 Guardar y exportar el proyecto</div>
+      <ul>
+        <li><strong>File → Save As</strong> → guardar como <code>Red-Empresa-v1.pkt</code>.</li>
+        <li>El archivo <code>.pkt</code> se puede abrir en cualquier PC con Packet Tracer instalado.</li>
+        <li><strong>File → Export to PNG/PDF</strong> para exportar el diagrama como imagen y adjuntarla en el documento escrito del proyecto.</li>
+      </ul>
+    </div>
+  </section>
+  <section class="sec" id="beneficios">
+    <div class="sh"><div class="sn">✅</div><h2 class="st">Objetivos logrados con este manual</h2></div>
+    <p>La implementación de este manual en el área de TI genera tres mejoras organizacionales directas:</p>
+    <div class="goals">
+      <div class="gc"><div class="gc-ico">⚡</div><div class="gc-t">Reducir errores en configuraciones</div><div class="gc-d">Los procedimientos documentados paso a paso y validados en Packet Tracer reducen significativamente los errores al configurar equipos reales. Cada cambio está probado antes de aplicarse en producción.</div></div>
+      <div class="gc"><div class="gc-ico">🗂️</div><div class="gc-t">Mejorar la organización de la red</div><div class="gc-d">La segmentación con VLANs, el esquema de direccionamiento documentado y la topología definida hacen la red predecible, escalable y fácil de administrar.</div></div>
+      <div class="gc"><div class="gc-ico">📚</div><div class="gc-t">Facilitar el aprendizaje técnico</div><div class="gc-d">Cada módulo combina concepto + paso a paso, permitiendo que el personal de TI entienda el <em>por qué</em> de cada configuración y no solo el <em>cómo</em>. Packet Tracer ofrece un entorno seguro de práctica.</div></div>
+    </div>
+  </section>
+  </div>
+</main>
+<script>
+const nls = document.querySelectorAll('.nl');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      nls.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+    }
+  });
+}, { rootMargin: '-18% 0px -68% 0px' });
+document.querySelectorAll('.sec').forEach(s => obs.observe(s));
+nls.forEach(a => a.addEventListener('click', () => document.getElementById('sb').classList.remove('open')));
+
+function cc(btn) {
+  const pre = btn.closest('.cb').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.textContent = '✓ Copiado';
+    setTimeout(() => btn.textContent = 'Copiar', 2000);
+  });
+}
+</script>
+</body>
+</html>
